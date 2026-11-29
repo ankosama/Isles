@@ -806,7 +806,7 @@ function stats(p){
   t.forEach(function(x){net+=x.pnl;if(x.pnl>0){w++;gp+=x.pnl}else{gl+=-x.pnl}best=Math.max(best,x.pnl);worst=Math.min(worst,x.pnl)});
   return{net:net,n:t.length,wr:t.length?w/t.length*100:0,pf:gl?gp/gl:(gp?Infinity:0),best:best,worst:worst}
 }
-function render0(){clearInterval(window._cd);clearInterval(window._bzt);clearInterval(window._bzs);clearInterval(window._bzl);clearInterval(window._bzf);clearInterval(window._px);document.body.classList.remove('tvw');var _ta=document.getElementById('tvadd');if(_ta)_ta.remove();var _xf=document.getElementById('xfab');if(_xf)_xf.remove();
+function render0(){clearInterval(window._cd);clearInterval(window._bzt);clearInterval(window._bzs);clearInterval(window._bzl);clearInterval(window._bzf);if(window._bzw){window._bzw._x=1;try{window._bzw.close()}catch(e){}window._bzw=null}clearInterval(window._px);document.body.classList.remove('tvw');var _ta=document.getElementById('tvadd');if(_ta)_ta.remove();var _xf=document.getElementById('xfab');if(_xf)_xf.remove();
   var a=document.getElementById("app"),p=me();
   if(!p){window._splashed=false;
     var has=db.profiles.length,photo="";
@@ -1610,8 +1610,8 @@ function cdTick(ts,first){
   if(st)st.textContent=ms<=0?"Publié · ":ms<36e5?"Imminent · ":ms<864e5?"Aujourd’hui · ":"";
   var bar=document.getElementById("cdbar");if(bar)bar.style.width=Math.round((1-Math.min(1,Math.max(0,ms)/(7*864e5)))*100)+"%"
 }
-var BZA=[["BTCUSD","b","BTCUSDT"],["ETHUSD","b","ETHUSDT"],["SOLUSD","b","SOLUSDT"],["XRPUSD","b","XRPUSDT"],["BNBUSD","b","BNBUSDT"],["DOGEUSD","b","DOGEUSDT"],["XAUUSD","b","PAXGUSDT"],["EURUSD","f","EUR","USD","EURUSDT"],["GBPUSD","f","GBP","USD","GBPUSDT"],["USDJPY","f","USD","JPY","USDTJPY"],["AUDUSD","f","AUD","USD","AUDUSDT"],["USDCAD","f","USD","CAD"],["USDCHF","f","USD","CHF"]];
-var BZ={d:{},f:"up",of:null,err:""};
+var BZA=[["BTCUSD","b","BTCUSDT"],["ETHUSD","b","ETHUSDT"],["SOLUSD","b","SOLUSDT"],["XRPUSD","b","XRPUSDT"],["BNBUSD","b","BNBUSDT"],["DOGEUSD","b","DOGEUSDT"],["ADAUSD","b","ADAUSDT"],["AVAXUSD","b","AVAXUSDT"],["LINKUSD","b","LINKUSDT"],["LTCUSD","b","LTCUSDT"],["XAUUSD","b","PAXGUSDT"],["EURUSD","b","EURUSDT"],["GBPUSD","b","GBPUSDT"],["AUDUSD","b","AUDUSDT"],["USDJPY","b","USDTJPY"]];
+var BZ={d:{},x:{},f:"up",of:null,err:""};
 function bzJson(u){return fetch(u).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})}
 function bzEma(c,n){var k=2/(n+1),e=c[0];for(var i=1;i<c.length;i++)e=c[i]*k+e*(1-k);return e}
 function bzRsi(c,n){var g=0,l=0;for(var i=c.length-n;i<c.length;i++){var d=c[i]-c[i-1];if(d>0)g+=d;else l-=d}return l===0?100:100-100/(1+g/l)}
@@ -1625,15 +1625,7 @@ function bzCalc(c){
   var rs=[];for(var i=n-14;i<n;i++)rs.push(c[i]/c[i-1]-1);var mu=rs.reduce(function(a,b){return a+b},0)/14,vol=Math.sqrt(rs.reduce(function(a,b){return a+(b-mu)*(b-mu)},0)/14),w=c.slice(-30);
   return{last:last,prev:c[n-2],chg:last/c[n-2]-1,bias:s>=2?"up":s<=-2?"down":"flat",score:s,R:R,sp:w,vol:vol,hi:Math.max.apply(null,w),lo:Math.min.apply(null,w)}
 }
-function bzFetch(a){
-  var kl=function(sy){return bzJson("https://api.binance.com/api/v3/klines?symbol="+sy+"&interval=1d&limit=100").then(function(k){var r=bzCalc(k.map(function(x){return parseFloat(x[4])}));if(!r)throw 0;r.sym=sy;return r})};
-  if(a[1]==="b")return kl(a[2]);
-  var st=iso(new Date(Date.now()-150*864e5)),en=iso(new Date());
-  var fb=function(){return fx()};
-  var pr=function(j){var ks=Object.keys(j.rates).sort();return bzCalc(ks.map(function(d){return j.rates[d][a[3]]}))};
-  var fx=function(){return bzJson("https://api.frankfurter.app/"+st+".."+en+"?from="+a[2]+"&to="+a[3]).then(pr).catch(function(){return bzJson("https://api.frankfurter.dev/v1/"+st+".."+en+"?base="+a[2]+"&symbols="+a[3]).then(pr)})};
-  return a[4]?kl(a[4]).catch(fb):fx()
-}
+function bzFetch(a){return bzJson("https://api.binance.com/api/v3/klines?symbol="+a[2]+"&interval=1d&limit=100").then(function(k){var r=bzCalc(k.map(function(x){return parseFloat(x[4])}));if(!r)throw 0;r.sym=a[2];return r})}
 function bzPx(s,v){var d=s==="USDJPY"?3:s==="XAUUSD"?2:v>=10000?0:v>=100?2:v>=10?3:v>=1?4:5;return v.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d})}
 function bzSpark(P,up){
   var W=100,H=34,mn=Math.min.apply(null,P),mx=Math.max.apply(null,P),r=Math.max(mx-mn,1e-9);
@@ -1648,7 +1640,7 @@ function bzArea(P,up){
   return '<svg class="bza '+(up?"pos":"neg")+'" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><path d="'+l+' L'+W+' '+H+' L0 '+H+'Z" fill="currentColor" opacity=".13"/><path d="'+l+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>'
 }
 function bzIdx(){
-  return BZA.map(function(a){
+  return BZA.filter(function(a){return !BZ.x[a[0]]}).map(function(a){
     var d=BZ.d[a[0]];
     if(!d)return '<div class="bzc ld"><div class="bzh">'+ico(a[0])+'<div class="bzn"><b>'+a[0]+'</b><small>'+(BZ.err?"Indisponible":"Chargement…")+'</small></div></div><div class="bza"></div></div>';
     var up=d.chg>=0;
@@ -1705,7 +1697,7 @@ function bzOf(){
 }
 function bzFl(d){return d.fl&&Date.now()-d.fl<1800?(d.dir>0?"fu":"fd"):""}
 function bzDl(ms){var mn=Math.max(0,Math.round(ms/6e4));return mn>=1440?Math.floor(mn/1440)+" j "+Math.floor(mn%1440/60)+" h":mn>=60?Math.floor(mn/60)+" h "+(mn%60)+" min":mn+" min"}
-function bzLiveTx(){return '<i></i><span>'+(BZ.t?"En direct · mis à jour "+BZ.t.toLocaleTimeString("fr-FR"):"Connexion…")+'</span><small>Crypto, or et principales devises actualisés en continu. USD/CAD et USD/CHF : clôture du jour.</small>'}
+function bzLiveTx(){var ok=BZ.t&&Date.now()-BZ.t<6000;return '<i style="'+(ok?"":"background:var(--mute);animation:none")+'"></i><span>'+(ok?"En direct · "+BZ.t.toLocaleTimeString("fr-FR"):BZ.t?"Reconnexion…":"Connexion…")+'</span><small>Tout vient de Binance, mis à jour à la seconde.</small>'}
 function bzSess(){
   var n=new Date(),h=n.getUTCHours()+n.getUTCMinutes()/60,dw=n.getUTCDay(),wk=dw===6||(dw===0&&h<22)||(dw===5&&h>=22);
   var S=[["Sydney",22,7],["Tokyo",0,9],["Londres",8,17],["New York",13,22]];
@@ -1721,7 +1713,7 @@ function bzHm(){
     return '<button data-bz="'+a[0]+'" style="background:color-mix(in srgb,'+c+' '+Math.round(14+k*52)+'%,var(--surface))"><b>'+a[0]+'</b><small>'+bzChg(d)+'</small></button>'}).join("")+'</div>'
 }
 function bzFx(){
-  var P=[["EURUSD","EUR","USD"],["GBPUSD","GBP","USD"],["USDJPY","USD","JPY"],["AUDUSD","AUD","USD"],["USDCAD","USD","CAD"],["USDCHF","USD","CHF"]],S={},N={};
+  var P=[["EURUSD","EUR","USD"],["GBPUSD","GBP","USD"],["USDJPY","USD","JPY"],["AUDUSD","AUD","USD"]],S={},N={};
   P.forEach(function(q){var d=BZ.d[q[0]];if(!d)return;S[q[1]]=(S[q[1]]||0)+d.chg;S[q[2]]=(S[q[2]]||0)-d.chg;N[q[1]]=(N[q[1]]||0)+1;N[q[2]]=(N[q[2]]||0)+1});
   var K=Object.keys(S);if(!K.length)return '<p class="k" style="margin:0">Chargement…</p>';
   K.forEach(function(k){S[k]=S[k]/N[k]});K.sort(function(a,b){return S[b]-S[a]});var mx=Math.max.apply(null,K.map(function(k){return Math.abs(S[k])}))||1;
@@ -1743,19 +1735,44 @@ function bzFetchFu(){
   return Promise.all([g("https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",function(j){return parseFloat(j.lastFundingRate)}),g("https://fapi.binance.com/fapi/v1/openInterest?symbol=BTCUSDT",function(j){return parseFloat(j.openInterest)}),g("https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=1h&limit=1",function(j){return parseFloat(j[0].longAccount)})]).then(function(r){BZ.fu=(r[0]==null&&r[1]==null&&r[2]==null)?null:{fr:r[0],oi:r[1],ls:r[2]}})
 }
 function bzFetchFg(){return bzJson("https://api.alternative.me/fng/?limit=2").then(function(j){var a=j.data;BZ.fg={v:parseInt(a[0].value,10),c:a[0].value_classification,y:a[1]?parseInt(a[1].value,10):"–"};BZ.fge=false}).catch(function(){BZ.fge=true})}
+function bzSet(sym,v){
+  BZA.forEach(function(a){var d=BZ.d[a[0]];if(d&&d.sym===sym&&v>0){if(v!==d.last){d.dir=v>d.last?1:-1;d.fl=Date.now()}d.last=v;d.chg=v/d.prev-1;d.sp[d.sp.length-1]=v}});BZ.t=new Date()
+}
 function bzLive(){
   var S=BZA.filter(function(a){var d=BZ.d[a[0]];return d&&d.sym});if(!S.length)return Promise.resolve();
-  return bzJson("https://api.binance.com/api/v3/ticker/price?symbols="+encodeURIComponent(JSON.stringify(S.map(function(a){return BZ.d[a[0]].sym})))).then(function(L){
-    L.forEach(function(t){S.forEach(function(a){var d=BZ.d[a[0]];if(d.sym===t.symbol){var v=parseFloat(t.price);if(v>0){if(v!==d.last){d.dir=v>d.last?1:-1;d.fl=Date.now()}d.last=v;d.chg=v/d.prev-1;d.sp[d.sp.length-1]=v}}})});BZ.t=new Date()
-  }).catch(function(){})
+  return bzJson("https://api.binance.com/api/v3/ticker/price?symbols="+encodeURIComponent(JSON.stringify(S.map(function(a){return BZ.d[a[0]].sym})))).then(function(L){L.forEach(function(t){bzSet(t.symbol,parseFloat(t.price))})}).catch(function(){})
+}
+function bzRecalc(){
+  var T=BZ.trs||[],D=BZ.dp;if(!T.length||!D)return;var buy=0,sell=0;
+  T.forEach(function(t){if(t.m)sell+=t.q;else buy+=t.q});
+  BZ.of={buy:buy,sell:sell,bid:D.bid,ask:D.ask,wb:D.wb,wa:D.wa,n:T.length,span:(T[T.length-1].t-T[0].t)/1000};BZ.ofe=false
+}
+function bzDepth(b,a){
+  var bid=0,ask=0,wb=[0,0],wa=[0,0];
+  b.forEach(function(x){var q=parseFloat(x[1]);bid+=q;if(q>wb[1])wb=[parseFloat(x[0]),q]});
+  a.forEach(function(x){var q=parseFloat(x[1]);ask+=q;if(q>wa[1])wa=[parseFloat(x[0]),q]});
+  BZ.dp={bid:bid,ask:ask,wb:wb,wa:wa}
+}
+function bzWs(){
+  if(window._bzw){window._bzw._x=1;try{window._bzw.close()}catch(e){}window._bzw=null}
+  var S=BZA.filter(function(a){return BZ.d[a[0]]&&BZ.d[a[0]].sym}).map(function(a){return BZ.d[a[0]].sym.toLowerCase()+"@miniTicker"});
+  if(!S.length||!window.WebSocket)return;
+  S.push("btcusdt@aggTrade","btcusdt@depth20@1000ms");
+  var ws;try{ws=new WebSocket("wss://stream.binance.com:9443/stream?streams="+S.join("/"))}catch(e){return}
+  window._bzw=ws;
+  ws.onmessage=function(ev){
+    var j;try{j=JSON.parse(ev.data)}catch(e){return}var d=j.data,st=j.stream||"";if(!d)return;BZ.wt=Date.now();
+    if(st.indexOf("@miniTicker")>0)bzSet(d.s,parseFloat(d.c));
+    else if(st.indexOf("@aggTrade")>0){var T=BZ.trs=BZ.trs||[];T.push({q:parseFloat(d.q),m:!!d.m,t:d.T});if(T.length>500)T.splice(0,T.length-500);bzRecalc()}
+    else if(st.indexOf("@depth")>0){bzDepth(d.bids||[],d.asks||[]);bzRecalc()}
+    if(window._bzDraw)window._bzDraw()
+  };
+  ws.onclose=function(){if(ws._x)return;BZ.wt=0;setTimeout(function(){if(document.getElementById("bzi"))bzWs()},2000)};
+  ws.onerror=function(){try{ws.close()}catch(e){}}
 }
 function bzFetchOf(){
   return Promise.all([bzJson("https://api.binance.com/api/v3/depth?symbol=BTCUSDT&limit=100"),bzJson("https://api.binance.com/api/v3/trades?symbol=BTCUSDT&limit=500")]).then(function(r){
-    var D=r[0],T=r[1],buy=0,sell=0,bid=0,ask=0,wb=[0,0],wa=[0,0];
-    T.forEach(function(t){var q=parseFloat(t.qty);if(t.isBuyerMaker)sell+=q;else buy+=q});
-    D.bids.forEach(function(x){var q=parseFloat(x[1]);bid+=q;if(q>wb[1])wb=[parseFloat(x[0]),q]});
-    D.asks.forEach(function(x){var q=parseFloat(x[1]);ask+=q;if(q>wa[1])wa=[parseFloat(x[0]),q]});
-    BZ.of={buy:buy,sell:sell,bid:bid,ask:ask,wb:wb,wa:wa,n:T.length,span:T.length?(T[T.length-1].time-T[0].time)/1000:0};BZ.ofe=false
+    BZ.trs=r[1].map(function(t){return{q:parseFloat(t.qty),m:t.isBuyerMaker,t:t.time}});bzDepth(r[0].bids,r[0].asks);bzRecalc()
   }).catch(function(){BZ.ofe=true})
 }
 function bzPlanHtml(p){
@@ -1768,15 +1785,17 @@ function bzPlanHtml(p){
   (days.length?'<p class="k" style="font-size:12.5px;margin:12px 0 0">Plan respecté '+okn+' fois sur '+days.length+' jour'+(days.length>1?"s":"")+' ('+Math.round(okn/days.length*100)+' %).</p>':'')+'</div>'
 }
 function bzInit(a,p){
-  function paint(){var t=document.getElementById("bzt");if(t)t.innerHTML=bzTiles();var i=document.getElementById("bzi");if(i){var sl=i.scrollLeft;i.innerHTML=bzIdx();i.scrollLeft=sl}var lv=document.getElementById("bzlive");if(lv)lv.innerHTML=bzLiveTx();var q=document.getElementById("bzsum");if(q)q.innerHTML=bzSum();var h2=document.getElementById("bzhm");if(h2)h2.innerHTML=bzHm();var f2=document.getElementById("bzfx");if(f2)f2.innerHTML=bzFx()}
+  function drawOf(){var c=document.getElementById("bzofc");if(c)c.innerHTML=bzOf()}
+  function paint(){var t=document.getElementById("bzt");if(t)t.innerHTML=bzTiles();var i=document.getElementById("bzi");if(i){var sl=i.scrollLeft;i.innerHTML=bzIdx();i.scrollLeft=sl}var lv=document.getElementById("bzlive");if(lv)lv.innerHTML=bzLiveTx();var q=document.getElementById("bzsum");if(q)q.innerHTML=bzSum();var h2=document.getElementById("bzhm");if(h2)h2.innerHTML=bzHm();var f2=document.getElementById("bzfx");if(f2)f2.innerHTML=bzFx();drawOf()}
+  var dt=0;window._bzDraw=function(){if(dt)return;dt=setTimeout(function(){dt=0;if(!document.getElementById("bzi"))return;paint()},400)};var wso=0;function wsSoon(){clearTimeout(wso);wso=setTimeout(bzWs,500)}
   a.querySelectorAll("[data-bf]").forEach(function(b){b.onclick=function(){BZ.f=b.dataset.bf;a.querySelectorAll("[data-bf]").forEach(function(o){o.classList.toggle("on",o===b)});paint()}});
   a.onclick=function(e){var b=e.target.closest("[data-bz]");if(!b)return;var d=BZ.d[b.dataset.bz];if(!d)return;
     mdl(b.dataset.bz,"Pourquoi "+BL[d.bias].toLowerCase(),'<div class="bzmd"><b class="serif '+(d.chg>=0?"pos":"neg")+'">'+bzPx(b.dataset.bz,d.last)+'</b>'+bzSpark(d.sp,d.sp[d.sp.length-1]>=d.sp[0])+'</div>'+d.R.map(function(r){return '<div class="t"><div>'+esc(r)+'</div></div>'}).join("")+'<p class="k" style="font-size:12.5px;margin:12px 0 0">'+'<div class="bzrg"><div class="row k" style="font-size:12.5px"><span>Plus bas 30 j</span><span>Plus haut 30 j</span></div><div class="bzb"><i class="o" style="width:'+Math.round((d.last-d.lo)/Math.max(d.hi-d.lo,1e-9)*100)+'%"></i></div><div class="row" style="font-size:13px;margin-top:4px"><b>'+bzPx(b.dataset.bz,d.lo)+'</b><b>'+bzPx(b.dataset.bz,d.hi)+'</b></div></div><div class="t"><div>Volatilité 14 j<small>Mouvement moyen par jour</small></div><b>'+(d.vol*100).toFixed(2).replace(".",",")+' %</b></div><p class="k" style="font-size:12.5px;margin:12px 0 0">Score '+d.score+' sur 4. Indication technique, pas un conseil.</p>',function(m,close){})};
-  BZA.forEach(function(x){bzFetch(x).then(function(r){if(r)BZ.d[x[0]]=r;BZ.err=""},function(){BZ.err="1"}).then(paint)});
-  function of(){bzFetchOf().then(function(){var c=document.getElementById("bzofc");if(c)c.innerHTML=bzOf()});bzFetchFu().then(function(){var c=document.getElementById("bzfuc");if(c)c.innerHTML=bzFu()})}
+  BZA.forEach(function(x){Promise.race([bzFetch(x),new Promise(function(_,no){setTimeout(function(){no(0)},8000)})]).then(function(r){if(r){BZ.d[x[0]]=r;delete BZ.x[x[0]]}else BZ.x[x[0]]=1;BZ.err=""},function(){if(!BZ.d[x[0]])BZ.x[x[0]]=1}).then(function(){paint();wsSoon()})});
+  var fc=0;function of(){var alive=Date.now()-(BZ.wt||0)<4000;if(!alive)bzFetchOf().then(drawOf);if(fc++%4===0)bzFetchFu().then(function(){var c=document.getElementById("bzfuc");if(c)c.innerHTML=bzFu()})}
   bzFetchFg().then(function(){var c=document.getElementById("bzfgc");if(c)c.innerHTML=bzFg()});clearInterval(window._bzs);window._bzs=setInterval(function(){var c=document.getElementById("bzss");if(!c){clearInterval(window._bzs);return}c.innerHTML=bzSess();var d=document.getElementById("bzcd");if(d)d.textContent="dans "+bzDl(+d.dataset.ts-Date.now())},15000);clearInterval(window._bzf);window._bzf=setInterval(function(){if(!document.getElementById("bzofc")){clearInterval(window._bzf);return}bzFetchFg().then(function(){var c=document.getElementById("bzfgc");if(c)c.innerHTML=bzFg()})},300000);
   of();clearInterval(window._bzt);window._bzt=setInterval(function(){if(!document.getElementById("bzofc")){clearInterval(window._bzt);clearInterval(window._bzl);return}of()},4000);
-  clearInterval(window._bzl);window._bzl=setInterval(function(){if(document.hidden)return;if(!document.getElementById("bzi")){clearInterval(window._bzl);return}bzLive().then(paint)},2000);
+  clearInterval(window._bzl);window._bzl=setInterval(function(){if(document.hidden)return;if(!document.getElementById("bzi")){clearInterval(window._bzl);return}if(Date.now()-(BZ.wt||0)<4000){paint();return}bzLive().then(paint)},1000);
   var day=iso(new Date());function PL(){p.plan=p.plan||{};return p.plan[day]=p.plan[day]||{}}
   a.querySelectorAll("[data-pa]").forEach(function(g){g.onclick=function(e){var b=e.target.closest("[data-pb]");if(!b)return;var P=PL();P.b=P.b||{};var s=g.dataset.pa;if(P.b[s]===b.dataset.pb)delete P.b[s];else P.b[s]=b.dataset.pb;g.querySelectorAll("button").forEach(function(o){o.classList.toggle("on",P.b[s]===o.dataset.pb)});save()}});
   var lv=a.querySelector("#bzlv"),nt=a.querySelector("#bznt");lv.onchange=function(){PL().lv=lv.value;save()};nt.onchange=function(){PL().nt=nt.value;save()};
