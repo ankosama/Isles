@@ -384,7 +384,7 @@ html .pcard{position:relative;overflow:hidden}
 .bzg button.up.on{background:color-mix(in srgb,var(--win) 22%,transparent);color:var(--win);border-color:var(--win)}.bzg button.down.on{background:color-mix(in srgb,var(--loss) 22%,transparent);color:var(--loss);border-color:var(--loss)}.bzg button.flat.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #bzok button{min-width:0;font-size:13px}#bzok button.oktrue{background:color-mix(in srgb,var(--win) 22%,transparent);color:var(--win);border-color:var(--win)}#bzok button.okfalse{background:color-mix(in srgb,var(--loss) 22%,transparent);color:var(--loss);border-color:var(--loss)}
 #bzlv,#bznt{display:block;margin:12px 0 0;min-height:64px;resize:vertical}
-.bzrow{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 14px;padding:2px 16px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}.bzrow::-webkit-scrollbar{display:none}
+.bzrow{display:flex;gap:10px;overflow-x:auto;width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0 0 14px;padding:2px 0 6px;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}.bzrow::-webkit-scrollbar{display:none}
 .bzc{flex:0 0 58%;max-width:230px;scroll-snap-align:start;text-align:left;border:1px solid var(--line);border-radius:20px;padding:14px;color:var(--ink);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:8px;background:var(--surface);position:relative;overflow:hidden}
 .bzc.u{background:linear-gradient(160deg,color-mix(in srgb,var(--win) 14%,var(--surface)),var(--surface) 70%);border-color:color-mix(in srgb,var(--win) 35%,var(--line))}.bzc.d{background:linear-gradient(160deg,color-mix(in srgb,var(--loss) 14%,var(--surface)),var(--surface) 70%);border-color:color-mix(in srgb,var(--loss) 35%,var(--line))}
 .bzh{display:flex;align-items:center;gap:10px}.bzh .wi{width:32px;height:32px}.bzh .wi.two .c{width:22px;height:22px}.bzc .bzn b{display:block;font:800 14px "Inter Tight",sans-serif}.bzc .bzn small{font-size:12px;color:var(--mute)}
@@ -396,12 +396,16 @@ html .pcard{position:relative;overflow:hidden}
 .bzsm b{display:block;font:800 17px "Inter Tight",sans-serif;margin-bottom:4px}.bzsm p{margin:0;color:var(--mute);font-size:14px;line-height:1.45}
 
 .bzn2{display:flex;gap:12px;padding:14px;margin-bottom:10px;border:1px solid var(--line);border-radius:20px;background:var(--surface)}.bzim{flex:0 0 72px;display:flex;flex-direction:column;align-items:center;gap:6px}.bzim .wi{width:44px;height:44px}.bzim .wi.two .c{width:30px;height:30px}.bzim .bzs{width:72px;height:26px}.bzim small{font-size:11.5px;font-weight:700}.bzbd{min-width:0;flex:1}.bzbd p{margin:6px 0 8px;font-size:14px;line-height:1.45}
+.bzpr b,.bzrp b{transition:color .6s}.bzpr b.fu,.bzrp b.fu{color:var(--win)}.bzpr b.fd,.bzrp b.fd{color:var(--loss)}
+.bzlive{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:0 0 12px;font-size:12.5px;font-weight:600}.bzlive i{width:8px;height:8px;border-radius:50%;background:var(--win);animation:bzp 1.6s infinite}.bzlive small{flex-basis:100%;color:var(--mute);font-weight:400}@keyframes bzp{50%{opacity:.25}}
+#app{min-width:0;max-width:100%}
 .bzsg{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}.bzss .row{margin-bottom:6px}.bzss b{font:800 14px "Inter Tight",sans-serif}.bzss small{display:block;margin-top:5px;font-size:11.5px}.bzb i.z{background:var(--line)}
 .bzhm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.bzhm button{border:0;border-radius:14px;padding:12px 8px;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0}.bzhm b{display:block;font:800 12.5px "Inter Tight",sans-serif;overflow:hidden;text-overflow:ellipsis}.bzhm small{font-size:12px;font-weight:600}
 .bzfr{display:grid;grid-template-columns:40px 1fr 64px;align-items:center;gap:10px;margin-bottom:8px}.bzfr b{font:800 13px "Inter Tight",sans-serif}.bzfr small{text-align:right;font-size:12px;font-weight:700}.bzfb{position:relative;height:10px;border-radius:99px;background:var(--line)}.bzfb i{position:absolute;top:0;bottom:0;border-radius:99px}.bzfb i.p{background:var(--win)}.bzfb i.n{background:var(--loss)}
 .bzfg{display:flex;align-items:center;gap:16px}.bzfg svg{width:150px;flex:0 0 150px}.bzfg b{display:block;font:800 38px "Inter Tight",sans-serif;line-height:1}.bzfg span{display:block;font-weight:700;margin:4px 0 2px}
 .bzfu{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}.bzfu>div{border:1px solid var(--line);border-radius:14px;padding:10px 8px;min-width:0}.bzfu small{display:block;font-size:11px;color:var(--mute)}.bzfu b{display:block;font:800 13.5px "Inter Tight",sans-serif;margin:3px 0}
 .bzrg{margin:14px 0 6px}
+.bkb{display:flex;flex-direction:column;gap:10px}#bkt{min-height:84px;margin:0}
 .mdl .cubs{flex-wrap:wrap}
 .mdl{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:20px}
 .mbk{position:absolute;inset:0;background:rgba(0,0,0,.52);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:mfade .2s ease both}
@@ -773,6 +777,24 @@ body:has(#splash:not(.out)) #app{transform:scale(.95)}
 <script>
 var KEY="rtp_v1",db={profiles:[],current:null};
 try{var s=localStorage.getItem(KEY);if(s)db=JSON.parse(s)}catch(e){}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+function bkData(){return JSON.stringify({isles:1,ts:Date.now(),db:db})}
+function bkApply(txt,close){
+  try{var j=JSON.parse(String(txt).trim()),d=j&&j.db;if(!d||!d.profiles||!d.profiles.length)throw 0;
+    var have={};db.profiles.forEach(function(p){have[p.id]=p});d.profiles.forEach(function(p){have[p.id]=p});
+    db.profiles=Object.keys(have).map(function(k){return have[k]});db.current=d.current&&have[d.current]?d.current:db.profiles[0].id;if(d.theme)db.theme=d.theme;
+    save();applyTheme();if(close)close();render();toast("Compte récupéré")}catch(e){toast("Sauvegarde non valide")}
+}
+function bkModal(){
+  mdl("Sauvegarde du compte","Pour ne jamais perdre tes trades",'<div class="bkb"><p class="k" style="margin:0 0 4px;font-size:13.5px;line-height:1.45">Le navigateur peut effacer ses données. Fais une sauvegarde de temps en temps : tu pourras tout remettre en un geste, même sur un autre téléphone.</p><button class="btn" id="bke">Enregistrer un fichier</button><button class="ghost" id="bkc" style="width:100%;padding:13px">Copier le code</button><div class="dh" style="margin:14px 0 4px">Récupérer un compte</div><label class="ghost" style="display:block;text-align:center;padding:13px;cursor:pointer">Importer un fichier<input class="sr" id="bkf" type="file" accept=".json,application/json,text/plain"></label><textarea id="bkt" placeholder="Ou colle ici ton code de sauvegarde"></textarea><button class="ghost" id="bkp" style="width:100%;padding:13px">Importer le code</button><p class="k" style="margin:10px 0 0;font-size:12.5px;line-height:1.45">Astuce : sur iPhone, ouvre le site dans Safari puis Partager → Sur l’écran d’accueil. L’appli garde tes données bien mieux qu’un onglet.</p></div>',function(m,close){
+    m.querySelector("#bke").onclick=function(){var d=bkData(),f;try{f=new File([d],"isles-sauvegarde.json",{type:"application/json"})}catch(e){f=null}
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){})}
+      else{var u=URL.createObjectURL(new Blob([d],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="isles-sauvegarde.json";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);toast("Fichier enregistré")}};
+    m.querySelector("#bkc").onclick=function(){var d=bkData();try{navigator.clipboard.writeText(d).then(function(){toast("Code copié")},function(){toast("Copie impossible")})}catch(e){toast("Copie impossible")}};
+    m.querySelector("#bkf").onchange=function(e){var f=e.target.files&&e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){bkApply(r.result,close)};r.readAsText(f)};
+    m.querySelector("#bkp").onclick=function(){var v=m.querySelector("#bkt").value;if(!v.trim())return toast("Colle ton code d’abord");bkApply(v,close)}
+  })
+}
 function save(){db.ts=Date.now();try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}if(window.syncSoon)syncSoon()}
 function uid(){return Math.random().toString(36).slice(2,9)}
 function eur(n){return(n>0?"+":n<0?"−":"")+Math.abs(Math.round(n)).toLocaleString("fr-FR")+" €"}
@@ -784,7 +806,7 @@ function stats(p){
   t.forEach(function(x){net+=x.pnl;if(x.pnl>0){w++;gp+=x.pnl}else{gl+=-x.pnl}best=Math.max(best,x.pnl);worst=Math.min(worst,x.pnl)});
   return{net:net,n:t.length,wr:t.length?w/t.length*100:0,pf:gl?gp/gl:(gp?Infinity:0),best:best,worst:worst}
 }
-function render0(){clearInterval(window._cd);clearInterval(window._bzt);clearInterval(window._bzs);clearInterval(window._px);document.body.classList.remove('tvw');var _ta=document.getElementById('tvadd');if(_ta)_ta.remove();var _xf=document.getElementById('xfab');if(_xf)_xf.remove();
+function render0(){clearInterval(window._cd);clearInterval(window._bzt);clearInterval(window._bzs);clearInterval(window._bzl);clearInterval(window._bzf);clearInterval(window._px);document.body.classList.remove('tvw');var _ta=document.getElementById('tvadd');if(_ta)_ta.remove();var _xf=document.getElementById('xfab');if(_xf)_xf.remove();
   var a=document.getElementById("app"),p=me();
   if(!p){window._splashed=false;
     var has=db.profiles.length,photo="";
@@ -795,9 +817,9 @@ function render0(){clearInterval(window._cd);clearInterval(window._bzt);clearInt
     '<label class="wph" id="wph"><span class="wplus">+</span><input class="sr" id="wfile" type="file" accept="image/*"><i>Photo</i></label>'+
     '<input id="nm" placeholder="Prénom" autocomplete="given-name" maxlength="24">'+
     '<input id="ps" placeholder="Pseudo" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="20">'+
-        '<button class="btn wlb" id="add">Créer le profil</button></div><p class="k" id="syst" style="text-align:center;font-size:12px;margin:12px auto 0;max-width:300px"></p></div>';syncUi();
+        '<button class="btn wlb" id="add">Créer le profil</button></div><button class="ghost" id="wbk" style="display:block;margin:14px auto 0">J’ai déjà un compte : importer ma sauvegarde</button><p class="k" id="syst" style="text-align:center;font-size:12px;margin:12px auto 0;max-width:300px"></p></div>';syncUi();
     a.querySelectorAll("[data-pick]").forEach(function(b){b.onclick=function(){db.current=b.dataset.pick;save();render()}});
-    document.getElementById("whl").onclick=function(){helpModal("h")};
+    document.getElementById("whl").onclick=function(){helpModal("h")};document.getElementById("wbk").onclick=bkModal;
     document.getElementById("wtg").onclick=function(){db.theme=isDark()?"light":"dark";save();applyTheme();this.setAttribute("aria-checked",isDark());this.querySelector("i").innerHTML=themeIc()};
     var nm=document.getElementById("nm"),ps=document.getElementById("ps"),ph=document.getElementById("wph");
     document.getElementById("wfile").onchange=function(e){var f=e.target.files&&e.target.files[0];if(!f)return;sqPhoto(f,256,function(u){photo=u;ph.style.backgroundImage="url("+u+")";ph.classList.add("has")})};
@@ -1357,7 +1379,7 @@ var FAQ=[
 ["Cours : ta watchlist","Même style que TradingView. Le <b>+</b> flottant te permet de chercher un actif (or, crypto, forex, indices…). Toucher une ligne ouvre le graphique TradingView. Les prix en direct n’apparaissent que sur le site hébergé (pas dans l’aperçu) et seulement pour crypto, forex, or et argent."],
 ["Communauté","Un fil où toi et ton meilleur pote partagez vos progrès. Disponible dans l’appli connectée à ton compte, pas sur la version site."],
 ["Training Day (muscu)","Ton suivi de séances : tu crées tes séances, notes séries, charges et répétitions, et tu retrouves ta progression."],
-["Mes données, où sont-elles ?","Sur ton téléphone, dans ce navigateur. Dans l’onglet profil, <b>Exporter</b> fait un fichier de sauvegarde et <b>Importer</b> le remet (utile pour passer de l’appli au site, ou changer de téléphone). Si tu vides les données du navigateur, tu perds tout : exporte de temps en temps."],
+["Mes données, où sont-elles ?","Sur ton téléphone, dans ce navigateur. Dans ton profil, <b>Sauvegarde du compte</b> fait un fichier de sauvegarde que tu peux remettre à tout moment (utile pour changer de téléphone ou si le navigateur efface tout). Pense à en faire une de temps en temps."],
 ["Changer les couleurs et le fond","Touche l’icône palette à côté du <b>?</b> en haut : choisis Écriture, Accent, Gain ou Perte, touche une couleur ou tape un code. Pour l’arrière-plan : globe, galaxie, réseau, bougies, grille, orbites, aurore ou dégradés. Tu peux animer ou non. Tout s’aperçoit en direct et se garde en touchant <b>Enregistrer</b> en bas."]
 ];
 function logoSvg(){return '<svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--win)"/></linearGradient></defs><path class="i1" d="M2 21A4 6 0 0 1 10 21Z" fill="url(#lg1)" opacity=".7"/><path class="i2" d="M12 21A4 10 0 0 1 20 21Z" fill="url(#lg1)" opacity=".85"/><path class="i3" d="M22 21A4 15 0 0 1 30 21Z" fill="url(#lg1)"/><path class="w1" pathLength="60" d="M1.5 25.2q2.6-2.4 5.2 0t5.2 0 5.2 0 5.2 0 5.2 0 3.2-1" fill="none" stroke="var(--ink)" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/><path class="w2" pathLength="60" d="M5 29q2.4-1.8 4.8 0t4.8 0 4.8 0 4.8 0" fill="none" stroke="var(--ink)" stroke-opacity=".25" stroke-width="1.4" stroke-linecap="round"/></svg>'}
@@ -1588,7 +1610,7 @@ function cdTick(ts,first){
   if(st)st.textContent=ms<=0?"Publié · ":ms<36e5?"Imminent · ":ms<864e5?"Aujourd’hui · ":"";
   var bar=document.getElementById("cdbar");if(bar)bar.style.width=Math.round((1-Math.min(1,Math.max(0,ms)/(7*864e5)))*100)+"%"
 }
-var BZA=[["BTCUSD","b","BTCUSDT"],["ETHUSD","b","ETHUSDT"],["SOLUSD","b","SOLUSDT"],["XRPUSD","b","XRPUSDT"],["BNBUSD","b","BNBUSDT"],["DOGEUSD","b","DOGEUSDT"],["XAUUSD","b","PAXGUSDT"],["EURUSD","f","EUR","USD"],["GBPUSD","f","GBP","USD"],["USDJPY","f","USD","JPY"],["AUDUSD","f","AUD","USD"],["USDCAD","f","USD","CAD"],["USDCHF","f","USD","CHF"]];
+var BZA=[["BTCUSD","b","BTCUSDT"],["ETHUSD","b","ETHUSDT"],["SOLUSD","b","SOLUSDT"],["XRPUSD","b","XRPUSDT"],["BNBUSD","b","BNBUSDT"],["DOGEUSD","b","DOGEUSDT"],["XAUUSD","b","PAXGUSDT"],["EURUSD","f","EUR","USD","EURUSDT"],["GBPUSD","f","GBP","USD","GBPUSDT"],["USDJPY","f","USD","JPY","USDTJPY"],["AUDUSD","f","AUD","USD","AUDUSDT"],["USDCAD","f","USD","CAD"],["USDCHF","f","USD","CHF"]];
 var BZ={d:{},f:"up",of:null,err:""};
 function bzJson(u){return fetch(u).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()})}
 function bzEma(c,n){var k=2/(n+1),e=c[0];for(var i=1;i<c.length;i++)e=c[i]*k+e*(1-k);return e}
@@ -1601,12 +1623,16 @@ function bzCalc(c){
   if(roc>0.005){s++;R.push("Momentum 14 j : +"+(roc*100).toFixed(1).replace(".",",")+" %")}else if(roc<-0.005){s--;R.push("Momentum 14 j : "+(roc*100).toFixed(1).replace(".",",")+" %")}else R.push("Momentum 14 j : plat");
   if(rsi>55){s++;R.push("RSI "+Math.round(rsi)+" : acheteurs")}else if(rsi<45){s--;R.push("RSI "+Math.round(rsi)+" : vendeurs")}else R.push("RSI "+Math.round(rsi)+" : neutre");
   var rs=[];for(var i=n-14;i<n;i++)rs.push(c[i]/c[i-1]-1);var mu=rs.reduce(function(a,b){return a+b},0)/14,vol=Math.sqrt(rs.reduce(function(a,b){return a+(b-mu)*(b-mu)},0)/14),w=c.slice(-30);
-  return{last:last,chg:last/c[n-2]-1,bias:s>=2?"up":s<=-2?"down":"flat",score:s,R:R,sp:w,vol:vol,hi:Math.max.apply(null,w),lo:Math.min.apply(null,w)}
+  return{last:last,prev:c[n-2],chg:last/c[n-2]-1,bias:s>=2?"up":s<=-2?"down":"flat",score:s,R:R,sp:w,vol:vol,hi:Math.max.apply(null,w),lo:Math.min.apply(null,w)}
 }
 function bzFetch(a){
-  if(a[1]==="b")return bzJson("https://api.binance.com/api/v3/klines?symbol="+a[2]+"&interval=1d&limit=100").then(function(k){return bzCalc(k.map(function(x){return parseFloat(x[4])}))});
+  var kl=function(sy){return bzJson("https://api.binance.com/api/v3/klines?symbol="+sy+"&interval=1d&limit=100").then(function(k){var r=bzCalc(k.map(function(x){return parseFloat(x[4])}));if(!r)throw 0;r.sym=sy;return r})};
+  if(a[1]==="b")return kl(a[2]);
   var st=iso(new Date(Date.now()-150*864e5)),en=iso(new Date());
-  return bzJson("https://api.frankfurter.app/"+st+".."+en+"?from="+a[2]+"&to="+a[3]).then(function(j){var ks=Object.keys(j.rates).sort();return bzCalc(ks.map(function(d){return j.rates[d][a[3]]}))})
+  var fb=function(){return fx()};
+  var pr=function(j){var ks=Object.keys(j.rates).sort();return bzCalc(ks.map(function(d){return j.rates[d][a[3]]}))};
+  var fx=function(){return bzJson("https://api.frankfurter.app/"+st+".."+en+"?from="+a[2]+"&to="+a[3]).then(pr).catch(function(){return bzJson("https://api.frankfurter.dev/v1/"+st+".."+en+"?base="+a[2]+"&symbols="+a[3]).then(pr)})};
+  return a[4]?kl(a[4]).catch(fb):fx()
 }
 function bzPx(s,v){var d=s==="USDJPY"?3:s==="XAUUSD"?2:v>=10000?0:v>=100?2:v>=10?3:v>=1?4:5;return v.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d})}
 function bzSpark(P,up){
@@ -1626,14 +1652,14 @@ function bzIdx(){
     var d=BZ.d[a[0]];
     if(!d)return '<div class="bzc ld"><div class="bzh">'+ico(a[0])+'<div class="bzn"><b>'+a[0]+'</b><small>'+(BZ.err?"Indisponible":"Chargement…")+'</small></div></div><div class="bza"></div></div>';
     var up=d.chg>=0;
-    return '<button class="bzc '+(up?"u":"d")+'" data-bz="'+a[0]+'"><div class="bzh">'+ico(a[0])+'<div class="bzn"><b>'+a[0]+'</b><small>'+(d.bias==="up"?"Haussier":d.bias==="down"?"Baissier":"Neutre")+'</small></div></div><div class="bzpr"><b>'+bzPx(a[0],d.last)+'</b><small class="'+(up?"pos":"neg")+'">● '+bzChg(d)+'</small></div>'+bzArea(d.sp,d.sp[d.sp.length-1]>=d.sp[0])+'</button>'
+    return '<button class="bzc '+(up?"u":"d")+'" data-bz="'+a[0]+'"><div class="bzh">'+ico(a[0])+'<div class="bzn"><b>'+a[0]+'</b><small>'+(d.bias==="up"?"Haussier":d.bias==="down"?"Baissier":"Neutre")+'</small></div></div><div class="bzpr"><b class="'+bzFl(d)+'">'+bzPx(a[0],d.last)+'</b><small class="'+(up?"pos":"neg")+'">● '+bzChg(d)+'</small></div>'+bzArea(d.sp,d.sp[d.sp.length-1]>=d.sp[0])+'</button>'
   }).join("")
 }
 function bzTiles(){
   var L=BZA.filter(function(a){return BZ.d[a[0]]}).sort(function(x,y){return BZ.f==="down"?BZ.d[x[0]].chg-BZ.d[y[0]].chg:BZ.d[y[0]].chg-BZ.d[x[0]].chg});
   if(!L.length)return '<p class="k" style="margin:6px 0">'+(BZ.err?"Cours indisponibles ici : ils s’affichent sur le site Isles.":"Chargement…")+'</p>';
   return L.map(function(a){var d=BZ.d[a[0]],up=d.chg>=0;
-    return '<button class="bzro" data-bz="'+a[0]+'">'+ico(a[0])+'<div class="bzn"><b>'+a[0]+'</b><small>'+(d.bias==="up"?"Haussier":d.bias==="down"?"Baissier":"Neutre")+'</small></div>'+bzSpark(d.sp,d.sp[d.sp.length-1]>=d.sp[0])+'<div class="bzrp"><b>'+bzPx(a[0],d.last)+'</b><small class="'+(up?"pos":"neg")+'">● '+bzChg(d)+'</small></div></button>'}).join("")
+    return '<button class="bzro" data-bz="'+a[0]+'">'+ico(a[0])+'<div class="bzn"><b>'+a[0]+'</b><small>'+(d.bias==="up"?"Haussier":d.bias==="down"?"Baissier":"Neutre")+'</small></div>'+bzSpark(d.sp,d.sp[d.sp.length-1]>=d.sp[0])+'<div class="bzrp"><b class="'+bzFl(d)+'">'+bzPx(a[0],d.last)+'</b><small class="'+(up?"pos":"neg")+'">● '+bzChg(d)+'</small></div></button>'}).join("")
 }
 function bzSum(){
   var D=BZA.filter(function(a){return BZ.d[a[0]]});if(!D.length)return "";
@@ -1652,9 +1678,9 @@ function bzJournal(p){
 }
 function bzHtml(p,all,m){
   var now=Date.now(),nxe=all.filter(function(e){return e.ts>now&&e.i>=2}).slice(0,4),n1=all.filter(function(e){return e.ts>now&&e.i===3})[0]||nxe[0],mn=n1?Math.round((n1.ts-now)/6e4):0,dl=mn>=1440?Math.floor(mn/1440)+" j "+Math.floor(mn%1440/60)+" h":mn>=60?Math.floor(mn/60)+" h "+(mn%60)+" min":mn+" min";
-  return '<div class="bzrow" id="bzi">'+bzIdx()+'</div>'+
+  return '<div class="bzlive" id="bzlive">'+bzLiveTx()+'</div><div class="bzrow" id="bzi">'+bzIdx()+'</div>'+
   '<div class="card"><div class="row" style="margin-bottom:10px"><h2 class="serif" style="margin:0">Séances</h2><span class="k">Heure locale</span></div><div class="bzsg" id="bzss">'+bzSess()+'</div></div>'+
-  (n1?'<div class="card"><div class="row"><span class="k">Prochaine annonce clé</span>'+stars(n1.i)+'</div><div class="et" style="margin:6px 0 2px">'+esc(n1.t)+'</div><b class="bzbig" style="font-size:28px;margin:2px 0">dans '+dl+'</b><div class="k" style="font-size:12.5px;margin-bottom:8px">'+new Date(n1.ts).toLocaleString("fr-FR",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+'</div><div>'+evChips(IMP[n1.k],m)+'</div></div>':'')+
+  (n1?'<div class="card"><div class="row"><span class="k">Prochaine annonce clé</span>'+stars(n1.i)+'</div><div class="et" style="margin:6px 0 2px">'+esc(n1.t)+'</div><b class="bzbig" id="bzcd" data-ts="'+n1.ts+'" style="font-size:28px;margin:2px 0">dans '+dl+'</b><div class="k" style="font-size:12.5px;margin-bottom:8px">'+new Date(n1.ts).toLocaleString("fr-FR",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+'</div><div>'+evChips(IMP[n1.k],m)+'</div></div>':'')+
   bzJournal(p)+
   '<div class="card"><div class="row" style="margin-bottom:10px"><h2 class="serif" style="margin:0">Marché</h2><span class="k">Variation 1 j</span></div><div class="bzf" id="bzf">'+[["up","Hausses"],["down","Baisses"]].map(function(x){return '<button data-bf="'+x[0]+'" class="'+(BZ.f===x[0]?"on":"")+'">'+x[1]+'</button>'}).join("")+'</div><div id="bzt">'+bzTiles()+'</div></div>'+
   '<div class="card"><div class="row" style="margin-bottom:10px"><h2 class="serif" style="margin:0">Carte de chaleur</h2><span class="k">1 j</span></div><div id="bzhm">'+bzHm()+'</div></div>'+
@@ -1677,6 +1703,9 @@ function bzOf(){
   '<div class="bzb"><i class="o" style="width:'+ob+'%"></i></div><div class="row k" style="font-size:12.5px;margin:6px 0 14px"><span>Carnet : acheteurs '+ob.toFixed(0)+' %</span><span>vendeurs '+(100-ob).toFixed(0)+' %</span></div>'+
   '<div class="two"><div class="bzw"><small>Plus gros mur d’achat</small><b class="pos">'+Math.round(o.wb[0]).toLocaleString("fr-FR")+'</b><small>'+fmt(o.wb[1])+' BTC</small></div><div class="bzw"><small>Plus gros mur de vente</small><b class="neg">'+Math.round(o.wa[0]).toLocaleString("fr-FR")+'</b><small>'+fmt(o.wa[1])+' BTC</small></div></div>'
 }
+function bzFl(d){return d.fl&&Date.now()-d.fl<1800?(d.dir>0?"fu":"fd"):""}
+function bzDl(ms){var mn=Math.max(0,Math.round(ms/6e4));return mn>=1440?Math.floor(mn/1440)+" j "+Math.floor(mn%1440/60)+" h":mn>=60?Math.floor(mn/60)+" h "+(mn%60)+" min":mn+" min"}
+function bzLiveTx(){return '<i></i><span>'+(BZ.t?"En direct · mis à jour "+BZ.t.toLocaleTimeString("fr-FR"):"Connexion…")+'</span><small>Crypto, or et principales devises actualisés en continu. USD/CAD et USD/CHF : clôture du jour.</small>'}
 function bzSess(){
   var n=new Date(),h=n.getUTCHours()+n.getUTCMinutes()/60,dw=n.getUTCDay(),wk=dw===6||(dw===0&&h<22)||(dw===5&&h>=22);
   var S=[["Sydney",22,7],["Tokyo",0,9],["Londres",8,17],["New York",13,22]];
@@ -1714,6 +1743,12 @@ function bzFetchFu(){
   return Promise.all([g("https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",function(j){return parseFloat(j.lastFundingRate)}),g("https://fapi.binance.com/fapi/v1/openInterest?symbol=BTCUSDT",function(j){return parseFloat(j.openInterest)}),g("https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=1h&limit=1",function(j){return parseFloat(j[0].longAccount)})]).then(function(r){BZ.fu=(r[0]==null&&r[1]==null&&r[2]==null)?null:{fr:r[0],oi:r[1],ls:r[2]}})
 }
 function bzFetchFg(){return bzJson("https://api.alternative.me/fng/?limit=2").then(function(j){var a=j.data;BZ.fg={v:parseInt(a[0].value,10),c:a[0].value_classification,y:a[1]?parseInt(a[1].value,10):"–"};BZ.fge=false}).catch(function(){BZ.fge=true})}
+function bzLive(){
+  var S=BZA.filter(function(a){var d=BZ.d[a[0]];return d&&d.sym});if(!S.length)return Promise.resolve();
+  return bzJson("https://api.binance.com/api/v3/ticker/price?symbols="+encodeURIComponent(JSON.stringify(S.map(function(a){return BZ.d[a[0]].sym})))).then(function(L){
+    L.forEach(function(t){S.forEach(function(a){var d=BZ.d[a[0]];if(d.sym===t.symbol){var v=parseFloat(t.price);if(v>0){if(v!==d.last){d.dir=v>d.last?1:-1;d.fl=Date.now()}d.last=v;d.chg=v/d.prev-1;d.sp[d.sp.length-1]=v}}})});BZ.t=new Date()
+  }).catch(function(){})
+}
 function bzFetchOf(){
   return Promise.all([bzJson("https://api.binance.com/api/v3/depth?symbol=BTCUSDT&limit=100"),bzJson("https://api.binance.com/api/v3/trades?symbol=BTCUSDT&limit=500")]).then(function(r){
     var D=r[0],T=r[1],buy=0,sell=0,bid=0,ask=0,wb=[0,0],wa=[0,0];
@@ -1733,14 +1768,15 @@ function bzPlanHtml(p){
   (days.length?'<p class="k" style="font-size:12.5px;margin:12px 0 0">Plan respecté '+okn+' fois sur '+days.length+' jour'+(days.length>1?"s":"")+' ('+Math.round(okn/days.length*100)+' %).</p>':'')+'</div>'
 }
 function bzInit(a,p){
-  function paint(){var t=document.getElementById("bzt");if(t)t.innerHTML=bzTiles();var i=document.getElementById("bzi");if(i)i.innerHTML=bzIdx();var q=document.getElementById("bzsum");if(q)q.innerHTML=bzSum();var h2=document.getElementById("bzhm");if(h2)h2.innerHTML=bzHm();var f2=document.getElementById("bzfx");if(f2)f2.innerHTML=bzFx()}
+  function paint(){var t=document.getElementById("bzt");if(t)t.innerHTML=bzTiles();var i=document.getElementById("bzi");if(i){var sl=i.scrollLeft;i.innerHTML=bzIdx();i.scrollLeft=sl}var lv=document.getElementById("bzlive");if(lv)lv.innerHTML=bzLiveTx();var q=document.getElementById("bzsum");if(q)q.innerHTML=bzSum();var h2=document.getElementById("bzhm");if(h2)h2.innerHTML=bzHm();var f2=document.getElementById("bzfx");if(f2)f2.innerHTML=bzFx()}
   a.querySelectorAll("[data-bf]").forEach(function(b){b.onclick=function(){BZ.f=b.dataset.bf;a.querySelectorAll("[data-bf]").forEach(function(o){o.classList.toggle("on",o===b)});paint()}});
   a.onclick=function(e){var b=e.target.closest("[data-bz]");if(!b)return;var d=BZ.d[b.dataset.bz];if(!d)return;
     mdl(b.dataset.bz,"Pourquoi "+BL[d.bias].toLowerCase(),'<div class="bzmd"><b class="serif '+(d.chg>=0?"pos":"neg")+'">'+bzPx(b.dataset.bz,d.last)+'</b>'+bzSpark(d.sp,d.sp[d.sp.length-1]>=d.sp[0])+'</div>'+d.R.map(function(r){return '<div class="t"><div>'+esc(r)+'</div></div>'}).join("")+'<p class="k" style="font-size:12.5px;margin:12px 0 0">'+'<div class="bzrg"><div class="row k" style="font-size:12.5px"><span>Plus bas 30 j</span><span>Plus haut 30 j</span></div><div class="bzb"><i class="o" style="width:'+Math.round((d.last-d.lo)/Math.max(d.hi-d.lo,1e-9)*100)+'%"></i></div><div class="row" style="font-size:13px;margin-top:4px"><b>'+bzPx(b.dataset.bz,d.lo)+'</b><b>'+bzPx(b.dataset.bz,d.hi)+'</b></div></div><div class="t"><div>Volatilité 14 j<small>Mouvement moyen par jour</small></div><b>'+(d.vol*100).toFixed(2).replace(".",",")+' %</b></div><p class="k" style="font-size:12.5px;margin:12px 0 0">Score '+d.score+' sur 4. Indication technique, pas un conseil.</p>',function(m,close){})};
   BZA.forEach(function(x){bzFetch(x).then(function(r){if(r)BZ.d[x[0]]=r;BZ.err=""},function(){BZ.err="1"}).then(paint)});
   function of(){bzFetchOf().then(function(){var c=document.getElementById("bzofc");if(c)c.innerHTML=bzOf()});bzFetchFu().then(function(){var c=document.getElementById("bzfuc");if(c)c.innerHTML=bzFu()})}
-  bzFetchFg().then(function(){var c=document.getElementById("bzfgc");if(c)c.innerHTML=bzFg()});clearInterval(window._bzs);window._bzs=setInterval(function(){var c=document.getElementById("bzss");if(c)c.innerHTML=bzSess();else clearInterval(window._bzs)},60000);
-  of();clearInterval(window._bzt);window._bzt=setInterval(function(){if(!document.getElementById("bzofc")){clearInterval(window._bzt);return}of()},6000);
+  bzFetchFg().then(function(){var c=document.getElementById("bzfgc");if(c)c.innerHTML=bzFg()});clearInterval(window._bzs);window._bzs=setInterval(function(){var c=document.getElementById("bzss");if(!c){clearInterval(window._bzs);return}c.innerHTML=bzSess();var d=document.getElementById("bzcd");if(d)d.textContent="dans "+bzDl(+d.dataset.ts-Date.now())},15000);clearInterval(window._bzf);window._bzf=setInterval(function(){if(!document.getElementById("bzofc")){clearInterval(window._bzf);return}bzFetchFg().then(function(){var c=document.getElementById("bzfgc");if(c)c.innerHTML=bzFg()})},300000);
+  of();clearInterval(window._bzt);window._bzt=setInterval(function(){if(!document.getElementById("bzofc")){clearInterval(window._bzt);clearInterval(window._bzl);return}of()},4000);
+  clearInterval(window._bzl);window._bzl=setInterval(function(){if(document.hidden)return;if(!document.getElementById("bzi")){clearInterval(window._bzl);return}bzLive().then(paint)},2000);
   var day=iso(new Date());function PL(){p.plan=p.plan||{};return p.plan[day]=p.plan[day]||{}}
   a.querySelectorAll("[data-pa]").forEach(function(g){g.onclick=function(e){var b=e.target.closest("[data-pb]");if(!b)return;var P=PL();P.b=P.b||{};var s=g.dataset.pa;if(P.b[s]===b.dataset.pb)delete P.b[s];else P.b[s]=b.dataset.pb;g.querySelectorAll("button").forEach(function(o){o.classList.toggle("on",P.b[s]===o.dataset.pb)});save()}});
   var lv=a.querySelector("#bzlv"),nt=a.querySelector("#bznt");lv.onchange=function(){PL().lv=lv.value;save()};nt.onchange=function(){PL().nt=nt.value;save()};
@@ -2093,8 +2129,8 @@ function renderProfile(a,p){
   var top=Object.keys(as).sort(function(x,y){return as[y]-as[x]}).slice(0,2).join(", ")||"–";
   var since=new Date(p.since).toLocaleDateString("fr-FR",{month:"short",year:"numeric"});
   var bg=p.cover?' style="background:linear-gradient(160deg,rgba(12,13,26,.5),rgba(8,9,18,.85)),url('+p.cover+') center/cover"':'';
-  var rows=[["hlp","Aide et questions","?"],["sty","Style et arrière-plan",""],["out","Se déconnecter",""],["del","Supprimer le compte",""]];
-  var RI={hlp:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',sty:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.3-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8.2-9-8.2z"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',del:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>'};
+  var rows=[["hlp","Aide et questions","?"],["sty","Style et arrière-plan",""],["bak","Sauvegarde du compte",""],["out","Se déconnecter",""],["del","Supprimer le compte",""]];
+  var RI={bak:'<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>',hlp:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',sty:'<path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.3-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8.2-9-8.2z"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',del:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>'};
   a.innerHTML='<div class="row" style="margin-bottom:22px"><span class="k">Mon profil</span><button class="ghost" id="sw" hidden>.</button></div>'+
   '<div class="pcard"'+bg+'><div class="row" style="align-items:flex-start"><label class="avwrap">'+avatar(p,92)+'<input class="sr" type="file" id="pfile" accept="image/*" aria-label="Changer la photo"></label><div class="pstats"><div><small>Résultat net</small><b>'+eur(s.net)+'</b></div><div><small>Réussite</small><b>'+s.wr.toFixed(1)+' %</b></div></div></div>'+
   '<div class="row pnr"><div><div class="serif pn">'+esc(p.name)+'</div><div class="ph2">'+esc(handle(p))+'</div></div><button class="pedit" id="pedit" aria-label="Modifier le profil">'+PEN+'</button></div>'+
@@ -2106,7 +2142,7 @@ function renderProfile(a,p){
   document.getElementById("pedit").onclick=function(){editProfile(p)};
   a.querySelectorAll("[data-pt]").forEach(function(b){b.onclick=function(){p.ptab=b.dataset.pt;save();render()}});
   a.querySelectorAll("[data-acc]").forEach(function(b){b.onclick=function(){var k=b.dataset.acc;
-    if(k==="hlp")helpModal("h");else if(k==="sty")helpModal("s");
+    if(k==="hlp")helpModal("h");else if(k==="sty")helpModal("s");else if(k==="bak")bkModal();
     else if(k==="out"){db.current=null;save();render()}
     else deleteAccount(p)}});
   bindTabs(a,p);
